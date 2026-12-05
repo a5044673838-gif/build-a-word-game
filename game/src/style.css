@@ -1,0 +1,109 @@
+/* Ladder Rush: the look. Deep navy page, paper-white tiles, gold for the
+   golden rung and the timer's warning — big letters, readable at a glance. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0d1828; }
+body {
+  font-family: "Avenir Next", "Segoe UI", Arial, Helvetica, sans-serif;
+  color: #e8eef4;
+  min-height: 100vh;
+}
+#app { max-width: 860px; margin: 0 auto; padding: 28px 24px 40px; }
+.screen { display: flex; flex-direction: column; gap: 18px; }
+
+/* ---- title ---- */
+.masthead { text-align: center; }
+.masthead h1 {
+  margin: 8px 0 0; font-size: 64px; letter-spacing: 6px; color: #f5be3c;
+  text-shadow: 0 4px 0 #7a4d00;
+}
+.tagline { margin: 4px 0 0; font-size: 20px; color: #a4b8c8; }
+.panel {
+  background: #18293e; border: 2px solid #345474; border-radius: 14px;
+  padding: 18px 24px;
+}
+.panel h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: 3px; color: #2dd4bf; }
+.panel ol { margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.panel li { margin-bottom: 8px; }
+.panel .controls { font-size: 16px; line-height: 1.5; margin: 12px 0 0; }
+.panel .twist { font-size: 16px; line-height: 1.5; margin: 10px 0 0; color: #f5be3c; }
+.gold { color: #f5be3c; }
+.big-btn {
+  align-self: center; background: #f5be3c; color: #231a00; border: none;
+  border-radius: 12px; padding: 16px 42px; font-size: 22px; font-weight: 800;
+  letter-spacing: 2px; cursor: pointer;
+}
+.big-btn:hover { background: #ffd45e; }
+.foot { text-align: center; color: #7e93a6; font-size: 14px; margin: 0; }
+
+/* ---- play ---- */
+.topbar {
+  display: flex; justify-content: space-between; font-size: 18px;
+  background: #18293e; border-radius: 10px; padding: 12px 18px;
+}
+.topbar b { color: #f5be3c; }
+.clock { font-size: 24px; font-weight: 800; color: #4ade80; font-variant-numeric: tabular-nums; }
+.timebar { height: 10px; background: #18293e; border-radius: 5px; overflow: hidden; }
+.timebar-fill { height: 100%; background: #2dd4bf; border-radius: 5px; }
+.timebar-fill.low { background: #ef4444; }
+.target {
+  display: flex; align-items: baseline; gap: 14px; justify-content: center;
+  font-size: 18px;
+}
+.target-word { font-size: 34px; font-weight: 800; letter-spacing: 4px; }
+.target-word.goal { color: #2dd4bf; }
+.arrow { font-size: 28px; color: #f5be3c; }
+.par { color: #a4b8c8; font-size: 16px; }
+.chain {
+  display: flex; flex-direction: column; gap: 6px; background: #101f31;
+  border-radius: 12px; padding: 12px 16px; min-height: 60px;
+}
+.chain-row { display: flex; align-items: center; gap: 12px; }
+.rung-no { width: 74px; font-size: 13px; letter-spacing: 1px; color: #7e93a6; }
+.chain-row.current .rung-no { color: #f5be3c; }
+.chain-row.golden .rung-no { color: #f5be3c; }
+.star { color: #f5be3c; font-size: 14px; font-weight: 700; }
+.here { color: #2dd4bf; font-size: 13px; letter-spacing: 1px; }
+.tiles { display: flex; gap: 6px; }
+.tile {
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  background: #f4f6f8; color: #12233a; font-size: 26px; font-weight: 800;
+  border-radius: 8px; cursor: pointer; user-select: none;
+}
+.tile.selected { background: #f5be3c; outline: 3px solid #ffd45e; }
+.current-tiles .tile { width: 52px; height: 52px; font-size: 30px; }
+.current-row { display: flex; align-items: center; gap: 16px; }
+.swap-note { color: #7e93a6; font-size: 15px; }
+.input-row { display: flex; gap: 10px; }
+.input-row input {
+  flex: 1; background: #101f31; border: 2px solid #345474; border-radius: 10px;
+  color: #f4f6f8; font-size: 26px; font-weight: 800; letter-spacing: 8px;
+  text-transform: uppercase; text-align: center; padding: 10px;
+}
+.input-row input:focus { outline: none; border-color: #f5be3c; }
+.btn {
+  background: #2dd4bf; color: #06231f; border: none; border-radius: 10px;
+  padding: 10px 18px; font-size: 17px; font-weight: 800; cursor: pointer;
+}
+.btn:hover { background: #5eead4; }
+.hint-line { margin: 0; font-size: 16px; color: #2dd4bf; }
+.msg { margin: 0; font-size: 17px; line-height: 1.45; min-height: 24px; }
+.msg.ok { color: #4ade80; }
+.msg.bad { color: #f87171; }
+.msg.info { color: #a4b8c8; }
+
+/* ---- end ---- */
+.over-screen { text-align: center; align-items: center; }
+.over-screen h1 { margin: 8px 0 0; font-size: 52px; letter-spacing: 4px; color: #f5be3c; }
+.rank { font-size: 26px; font-weight: 800; letter-spacing: 4px; color: #2dd4bf; margin: 0; }
+.final-score { font-size: 72px; font-weight: 800; margin: 6px 0; }
+.final-score span { font-size: 22px; color: #a4b8c8; font-weight: 400; }
+.stats {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+}
+.stats > div {
+  background: #18293e; border-radius: 12px; padding: 16px 22px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 130px;
+}
+.stat-no { font-size: 30px; font-weight: 800; }
+.stat-label { font-size: 14px; color: #a4b8c8; }
+.over-note { font-size: 16px; color: #a4b8c8; max-width: 560px; }
